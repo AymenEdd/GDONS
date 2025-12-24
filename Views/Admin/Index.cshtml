@@ -1,0 +1,131 @@
+@{
+    ViewData["Title"] = "Tableau de bord - Administrateur";
+    var stats = ViewBag.Stats as dynamic;
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Tableau de bord</h1>
+        <span class="badge bg-primary">Administrateur</span>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Statistiques -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Donateurs</h6>
+                            <h2 class="mb-0">@stats?.TotalDonateurs</h2>
+                        </div>
+                        <div class="text-primary">
+                            <i class="bi bi-people fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Dons</h6>
+                            <h2 class="mb-0">@stats?.TotalDons</h2>
+                        </div>
+                        <div class="text-success">
+                            <i class="bi bi-gift fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Montant Total</h6>
+                            <h2 class="mb-0">@(((decimal?)stats?.TotalMontant ?? 0).ToString("C"))</h2>
+                        </div>
+                        <div class="text-info">
+                            <i class="bi bi-currency-dollar fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Projets</h6>
+                            <h2 class="mb-0">@stats?.TotalProjets</h2>
+                        </div>
+                        <div class="text-warning">
+                            <i class="bi bi-folder fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Gestion</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a asp-action="Donateurs" class="list-group-item list-group-item-action">
+                            <i class="bi bi-people me-2"></i>Gérer les Donateurs
+                        </a>
+                        <a asp-action="Dons" class="list-group-item list-group-item-action">
+                            <i class="bi bi-gift me-2"></i>Gérer les Dons
+                        </a>
+                        <a asp-action="Projets" class="list-group-item list-group-item-action">
+                            <i class="bi bi-folder me-2"></i>Gérer les Projets
+                        </a>
+                        <a asp-action="Beneficiaires" class="list-group-item list-group-item-action">
+                            <i class="bi bi-person-check me-2"></i>Gérer les Bénéficiaires
+                        </a>
+                        <a asp-action="Distributions" class="list-group-item list-group-item-action">
+                            <i class="bi bi-box-arrow-right me-2"></i>Gérer les Distributions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Rapports</h5>
+                </div>
+                <div class="card-body">
+                    <a asp-action="Rapports" class="btn btn-primary w-100 mb-2">
+                        <i class="bi bi-file-earmark-text me-2"></i>Générer des Rapports
+                    </a>
+                    <p class="text-muted small mb-0">Consultez les statistiques détaillées et générez des rapports personnalisés.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

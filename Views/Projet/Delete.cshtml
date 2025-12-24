@@ -1,0 +1,56 @@
+@model GDONS.Models.Projet
+
+@{
+    ViewData["Title"] = "Supprimer un Projet";
+}
+
+<div class="container-fluid">
+    <div class="page-header text-center mb-4">
+        <h1 class="h3 mb-0">Supprimer un Projet</h1>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>Attention!</strong> Êtes-vous sûr de vouloir supprimer ce projet ? Cette action est irréversible.
+            </div>
+
+            <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Nom</dt>
+                <dd class="col-sm-9">@Model.Nom</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Budget</dt>
+                <dd class="col-sm-9">@Model.Budget.ToString("C")</dd>
+
+                <dt class="col-sm-3">Statut</dt>
+                <dd class="col-sm-9">@Model.Statut</dd>
+
+                @if (Model.Dons != null && Model.Dons.Any())
+                {
+                    <dt class="col-sm-3">Nombre de dons</dt>
+                    <dd class="col-sm-9"><span class="badge bg-warning">@Model.Dons.Count</span></dd>
+                }
+            </dl>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Supprimer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

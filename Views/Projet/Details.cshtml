@@ -1,0 +1,126 @@
+@model GDONS.Models.Projet
+
+@{
+    ViewData["Title"] = "Détails du Projet";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">@Model.Nom</h1>
+        <div>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Retour
+            </a>
+            @if (User.IsInRole("Administrateur"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i>Modifier
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Description</h5>
+                </div>
+                <div class="card-body">
+                    <p>@Model.Description</p>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Dons reçus</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Dons != null && Model.Dons.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Donateur</th>
+                                        <th>Montant</th>
+                                        <th>Type</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var don in Model.Dons)
+                                    {
+                                        <tr>
+                                            <td>@don.DateDon.ToString("dd/MM/yyyy")</td>
+                                            <td>@don.Donateur?.NomComplet</td>
+                                            <td><strong>@don.Montant.ToString("C")</strong></td>
+                                            <td>@don.TypeDon</td>
+                                            <td>
+                                                <span class="badge bg-@(don.Statut == "Approuvé" ? "success" : "warning")">
+                                                    @don.Statut
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Aucun don reçu pour ce projet.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Statistiques</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Budget</small>
+                        <h4>@Model.Budget.ToString("C")</h4>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Montant collecté</small>
+                        <h4 class="text-success">@Model.MontantCollecte.ToString("C")</h4>
+                    </div>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: @(Model.PourcentageRealise)%">
+                            @Model.PourcentageRealise.ToString("F1")%
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Statut</small>
+                        <span class="badge bg-@(Model.Statut == "En cours" ? "primary" : "success") fs-6">@Model.Statut</span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Date de début</small>
+                        <p class="mb-0">@Model.DateDebut.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    @if (Model.DateFin.HasValue)
+                    {
+                        <div class="mb-3">
+                            <small class="text-muted d-block">Date de fin</small>
+                            <p class="mb-0">@Model.DateFin.Value.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    }
+                    @if (User.IsInRole("Donateur"))
+                    {
+                        <div class="d-grid mt-4">
+                            <a asp-controller="Don" asp-action="Create" asp-route-projetId="@Model.Id" class="btn btn-success">
+                                <i class="bi bi-heart me-1"></i>Faire un don
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

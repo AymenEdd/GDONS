@@ -1,0 +1,196 @@
+@model IEnumerable<GDONS.Models.Donateur>
+@{
+    ViewData["Title"] = "Mes Dons";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Mon Profil Donateur</h1>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    var donateur = Model.First();
+    var totalDons = donateur.Dons?.Sum(d => d.Montant) ?? 0;
+    var nombreDons = donateur.Dons?.Count ?? 0;
+
+    <!-- Informations du donateur -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-circle me-2"></i>Informations personnelles</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Nom complet:</strong> @donateur.Nom @donateur.Prenom</p>
+                            <p><strong>Email:</strong> @donateur.Email</p>
+                            <p><strong>Téléphone:</strong> @donateur.Telephone</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Adresse:</strong> @donateur.Adresse</p>
+                            <p><strong>Ville:</strong> @donateur.Ville</p>
+                            <p><strong>Code Postal:</strong> @donateur.CodePostal</p>
+                            <p><strong>Inscrit depuis:</strong> @donateur.DateInscription.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a asp-action="Edit" asp-route-id="@donateur.Id" class="btn btn-primary">
+                            <i class="bi bi-pencil me-1"></i>Modifier mon profil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Total de mes dons</h5>
+                    <h2 class="display-4">@nombreDons</h2>
+                    <p class="text-muted">Don(s)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Montant total</h5>
+                    <h2 class="display-4">@totalDons.ToString("N0")</h2>
+                    <p class="text-muted">MAD</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Don moyen</h5>
+                    <h2 class="display-4">@((nombreDons > 0 ? totalDons / nombreDons : 0).ToString("N0"))</h2>
+                    <p class="text-muted">MAD</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des dons -->
+    <div class="card">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-heart-fill me-2"></i>Historique de mes dons</h5>
+            <a asp-controller="Don" asp-action="Create" class="btn btn-light btn-sm">
+                <i class="bi bi-plus-circle me-1"></i>Faire un nouveau don
+            </a>
+        </div>
+        <div class="card-body">
+            @if (donateur.Dons != null && donateur.Dons.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Projet</th>
+                                <th>Catégorie</th>
+                                <th>Montant</th>
+                                <th>Type</th>
+                                <th>Mode de paiement</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var don in donateur.Dons.OrderByDescending(d => d.DateDon))
+                            {
+                                <tr>
+                                    <td>@don.DateDon.ToString("dd/MM/yyyy")</td>
+                                    <td>@(don.Projet?.Nom ?? "N/A")</td>
+                                    <td>
+                                        @if (don.Categorie != null)
+                                        {
+                                            <span class="badge bg-secondary">@don.Categorie.Nom</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">N/A</span>
+                                        }
+                                    </td>
+                                    <td><strong>@don.Montant.ToString("N2") MAD</strong></td>
+                                    <td>@don.TypeDon</td>
+                                    <td>@don.ModePaiement</td>
+                                    <td>
+                                        @if (don.Statut == "Confirmé")
+                                        {
+                                            <span class="badge bg-success">@don.Statut</span>
+                                        }
+                                        else if (don.Statut == "En attente")
+                                        {
+                                            <span class="badge bg-warning">@don.Statut</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">@don.Statut</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a asp-controller="Don" asp-action="Details" asp-route-id="@don.Id" 
+                                           class="btn btn-sm btn-info" title="Détails">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Vous n'avez pas encore effectué de dons.
+                    <a asp-controller="Don" asp-action="Create" class="alert-link">Faire un don maintenant</a>
+                </div>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Aucun profil donateur trouvé pour votre compte.
+    </div>
+}
+
+<div class="mt-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Retour à l'accueil
+    </a>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-hide success messages after 5 seconds
+        setTimeout(function() {
+            $('.alert-success').fadeOut('slow');
+        }, 5000);
+    </script>
+}

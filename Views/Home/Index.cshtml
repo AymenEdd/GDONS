@@ -1,0 +1,393 @@
+﻿@{
+    ViewData["Title"] = "Accueil - Gestion des Dons";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #00a3e0 0%, #0da9de 100%);
+        color: white;
+        padding: 5rem 0;
+        margin: 0 0 4rem 0;
+        border-radius: 0 0 3rem 3rem;
+    }
+    
+    .hero-badge {
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        padding: 0.65rem 1.3rem;
+        border-radius: 2rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .carousel-item {
+        height: auto;
+    }
+    
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 5%;
+    }
+    
+    .carousel-indicators {
+        margin-bottom: 2rem;
+    }
+    
+    .actor-card {
+        background: white;
+        border: none;
+        border-radius: 1.2rem;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        overflow: hidden;
+    }
+    
+    .actor-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 163, 224, 0.1);
+        transform: translateY(-5px);
+    }
+    
+    .actor-header {
+        padding: 2rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .icon-circle-large {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        margin: 0 auto 1rem;
+    }
+    
+    .use-case-item {
+        padding: 0.8rem 1.5rem;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s ease;
+        border-left: 3px solid transparent;
+    }
+    
+    .use-case-item:hover {
+        background: #f8f9fa;
+        border-left-color: currentColor;
+    }
+    
+    .use-case-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+    
+    .btn-custom {
+        padding: 0.75rem 2rem;
+        border-radius: 0.6rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .btn-custom:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .stats-card {
+        background: white;
+        border: none;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+    }
+    
+    .stats-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        transform: translateY(-5px);
+    }
+</style>
+
+<!-- Hero Section with Carousel -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    
+    <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <div class="hero-section text-center" style="background: linear-gradient(135deg, rgba(0, 163, 224, 0.95) 0%, rgba(13, 169, 222, 0.95) 100%), url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1600&h=900&fit=crop') center/cover;">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-3">Faites la Différence Aujourd'hui</h1>
+                    <p class="lead mb-4 opacity-90" style="font-size: 1.15rem;">Chaque don compte pour construire un avenir meilleur</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                        <a asp-controller="Don" asp-action="Create" class="btn btn-light btn-lg px-4 py-3 rounded-pill fw-bold">
+                            <i class="bi bi-heart-fill me-2"></i>Faire un don maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <div class="hero-section text-center" style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.95) 0%, rgba(25, 135, 84, 0.95) 100%), url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1600&h=900&fit=crop') center/cover;">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-3">Transparence Totale</h1>
+                    <p class="lead mb-4 opacity-90" style="font-size: 1.15rem;">Suivez l'impact de vos contributions en temps réel</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                        <span class="hero-badge">
+                            <i class="bi bi-eye me-2"></i>100% Transparent
+                        </span>
+                        <span class="hero-badge">
+                            <i class="bi bi-shield-check me-2"></i>Sécurisé
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <div class="hero-section text-center" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.95) 0%, rgba(255, 152, 0, 0.95) 100%), url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600&h=900&fit=crop') center/cover;">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-3">Ensemble, Plus Forts</h1>
+                    <p class="lead mb-4 opacity-90" style="font-size: 1.15rem;">Rejoignez une communauté solidaire de donateurs engagés</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                        <span class="hero-badge">
+                            <i class="bi bi-people-fill me-2"></i>Multi-acteurs
+                        </span>
+                        <span class="hero-badge">
+                            <i class="bi bi-graph-up me-2"></i>Impact Mesurable
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Précédent</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Suivant</span>
+    </button>
+</div>
+
+<div class="container" style="margin-bottom: 3rem;">
+    <!-- Actor Cards -->
+    <div class="row g-4 mb-5">
+        <!-- Donateur -->
+        <div class="col-lg-4">
+            <div class="actor-card">
+                <div class="actor-header text-center">
+                    <div class="icon-circle-large bg-primary bg-opacity-10">
+                        <i class="bi bi-heart-fill text-primary"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">Donateur</h3>
+                    <p class="text-muted mb-0 small">Contribuez à des causes importantes</p>
+                </div>
+                <div class="card-body p-0">
+                    <div class="use-case-item text-primary">
+                        <div class="use-case-icon bg-primary bg-opacity-10">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
+                        <span>Faire un don</span>
+                    </div>
+                    <div class="use-case-item text-primary">
+                        <div class="use-case-icon bg-primary bg-opacity-10">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <span>Consulter les campagnes</span>
+                    </div>
+                    <div class="use-case-item text-primary">
+                        <div class="use-case-icon bg-primary bg-opacity-10">
+                            <i class="bi bi-file-text"></i>
+                        </div>
+                        <span>Suivre mes contributions</span>
+                    </div>
+                    <div class="use-case-item text-primary">
+                        <div class="use-case-icon bg-primary bg-opacity-10">
+                            <i class="bi bi-bell"></i>
+                        </div>
+                        <span>Recevoir des notifications</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 p-4 text-center">
+                    <a asp-controller="Don" asp-action="Create" class="btn btn-primary btn-custom w-100">
+                        Faire un don <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Administrateur -->
+        <div class="col-lg-4">
+            <div class="actor-card">
+                <div class="actor-header text-center">
+                    <div class="icon-circle-large bg-success bg-opacity-10">
+                        <i class="bi bi-person-gear text-success"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">Administrateur</h3>
+                    <p class="text-muted mb-0 small">Gérez l'ensemble du système</p>
+                </div>
+                <div class="card-body p-0">
+                    <div class="use-case-item text-success">
+                        <div class="use-case-icon bg-success bg-opacity-10">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <span>Gérer les donateurs</span>
+                    </div>
+                    <div class="use-case-item text-success">
+                        <div class="use-case-icon bg-success bg-opacity-10">
+                            <i class="bi bi-gift"></i>
+                        </div>
+                        <span>Enregistrer les dons</span>
+                    </div>
+                    <div class="use-case-item text-success">
+                        <div class="use-case-icon bg-success bg-opacity-10">
+                            <i class="bi bi-folder"></i>
+                        </div>
+                        <span>Gérer les projets</span>
+                    </div>
+                    <div class="use-case-item text-success">
+                        <div class="use-case-icon bg-success bg-opacity-10">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+                        <span>Générer des rapports</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 p-4 text-center">
+                    <a asp-controller="Donateur" asp-action="Index" class="btn btn-success btn-custom w-100">
+                        Tableau de bord <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bénéficiaire -->
+        <div class="col-lg-4">
+            <div class="actor-card">
+                <div class="actor-header text-center">
+                    <div class="icon-circle-large bg-info bg-opacity-10">
+                        <i class="bi bi-hand-thumbs-up-fill text-info"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">Bénéficiaire</h3>
+                    <p class="text-muted mb-0 small">Recevez le soutien nécessaire</p>
+                </div>
+                <div class="card-body p-0">
+                    <div class="use-case-item text-info">
+                        <div class="use-case-icon bg-info bg-opacity-10">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <span>Recevoir des dons</span>
+                    </div>
+                    <div class="use-case-item text-info">
+                        <div class="use-case-icon bg-info bg-opacity-10">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+                        <span>Consulter les allocations</span>
+                    </div>
+                    <div class="use-case-item text-info">
+                        <div class="use-case-icon bg-info bg-opacity-10">
+                            <i class="bi bi-card-list"></i>
+                        </div>
+                        <span>Suivre mon dossier</span>
+                    </div>
+                    <div class="use-case-item text-info">
+                        <div class="use-case-icon bg-info bg-opacity-10">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <span>Contacter l'équipe</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 p-4 text-center">
+                    <a href="#" class="btn btn-info btn-custom w-100 text-white">
+                        Mon espace <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2" style="font-size: 2rem;">Pourquoi choisir notre plateforme ?</h2>
+        <p class="text-muted" style="font-size: 1rem;">Une solution complète pour tous les acteurs de la solidarité</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="icon-circle-large bg-primary bg-opacity-10 d-inline-flex mb-2" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="bi bi-speedometer2 text-primary"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Rapide</h4>
+                <p class="text-muted mb-0 small">Traitement instantané des dons</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="icon-circle-large bg-success bg-opacity-10 d-inline-flex mb-2" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="bi bi-shield-check text-success"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Sécurisé</h4>
+                <p class="text-muted mb-0 small">Protection maximale des données</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="icon-circle-large bg-info bg-opacity-10 d-inline-flex mb-2" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="bi bi-eye text-info"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Transparent</h4>
+                <p class="text-muted mb-0 small">Suivi complet des dons</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="icon-circle-large bg-warning bg-opacity-10 d-inline-flex mb-2" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="bi bi-people text-warning"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Inclusif</h4>
+                <p class="text-muted mb-0 small">Accessible par tous</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center p-5 rounded-4" style="background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);">
+        <h3 class="fw-bold mb-3">Prêt à commencer ?</h3>
+        <p class="text-muted mb-4">Rejoignez notre plateforme et faites la différence dès aujourd'hui</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a asp-controller="Don" asp-action="Create" class="btn btn-primary btn-lg btn-custom">
+                <i class="bi bi-heart-fill me-2"></i>Faire un don
+            </a>
+            <a asp-controller="Donateur" asp-action="Index" class="btn btn-outline-primary btn-lg btn-custom">
+                <i class="bi bi-info-circle me-2"></i>En savoir plus
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,256 @@
+@{
+    ViewData["Title"] = "Rapports";
+}
+
+<style>
+    .report-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    
+    .report-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-5px);
+    }
+    
+    .report-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .export-btn {
+        padding: 0.5rem 1.25rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 2px solid;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .export-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .stats-summary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+            <i class="bi bi-bar-chart-line me-2"></i>Rapports et Statistiques
+        </h1>
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Retour au Dashboard
+        </a>
+    </div>
+
+    <!-- Statistiques globales -->
+    <div class="stats-summary">
+        <h5 class="mb-4">Aperçu global</h5>
+        <div class="row">
+            <div class="col-md-3 stat-item">
+                <div class="stat-value">@ViewBag.Stats.TotalDonateurs</div>
+                <div class="stat-label">Total Donateurs</div>
+            </div>
+            <div class="col-md-3 stat-item">
+                <div class="stat-value">@ViewBag.Stats.TotalDons</div>
+                <div class="stat-label">Total Dons</div>
+            </div>
+            <div class="col-md-3 stat-item">
+                <div class="stat-value">@ViewBag.Stats.TotalMontant.ToString("N0") MAD</div>
+                <div class="stat-label">Montant Total</div>
+            </div>
+            <div class="col-md-3 stat-item">
+                <div class="stat-value">@ViewBag.Stats.TotalProjets</div>
+                <div class="stat-label">Projets Actifs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Rapport des dons -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <div class="report-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-gift-fill"></i>
+                    </div>
+                    <h5 class="card-title">Rapport des Dons</h5>
+                    <p class="text-muted small mb-3">Analyse détaillée des dons par période et catégorie</p>
+                    <div class="d-grid">
+                        <a asp-controller="Admin" asp-action="Dons" class="btn btn-primary btn-sm">
+                            <i class="bi bi-file-earmark-text me-2"></i>Consulter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rapport des donateurs -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <div class="report-icon bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5 class="card-title">Rapport des Donateurs</h5>
+                    <p class="text-muted small mb-3">Liste complète des donateurs et leurs contributions</p>
+                    <div class="d-grid">
+                        <a asp-controller="Admin" asp-action="Donateurs" class="btn btn-success btn-sm">
+                            <i class="bi bi-file-earmark-text me-2"></i>Consulter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rapport des projets -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <div class="report-icon bg-info bg-opacity-10 text-info">
+                        <i class="bi bi-folder-fill"></i>
+                    </div>
+                    <h5 class="card-title">Rapport des Projets</h5>
+                    <p class="text-muted small mb-3">État d'avancement et financement des projets</p>
+                    <div class="d-grid">
+                        <a asp-controller="Admin" asp-action="Projets" class="btn btn-info btn-sm text-white">
+                            <i class="bi bi-file-earmark-text me-2"></i>Consulter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rapport des distributions -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <div class="report-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-box-seam-fill"></i>
+                    </div>
+                    <h5 class="card-title">Rapport des Distributions</h5>
+                    <p class="text-muted small mb-3">Suivi des distributions aux bénéficiaires</p>
+                    <div class="d-grid">
+                        <a asp-controller="Admin" asp-action="Distributions" class="btn btn-warning btn-sm">
+                            <i class="bi bi-file-earmark-text me-2"></i>Consulter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Exports -->
+    <div class="card">
+        <div class="card-header bg-white">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-download me-2"></i>Exporter les données
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <h6 class="mb-3">Export CSV</h6>
+                    <p class="text-muted small mb-3">Format compatible Excel et tableurs</p>
+                    <div class="d-flex flex-column gap-2">
+                        <a asp-action="ExportCSV" asp-route-type="donateurs" class="export-btn btn btn-outline-success">
+                            <i class="bi bi-file-earmark-spreadsheet"></i>
+                            Donateurs CSV
+                        </a>
+                        <a asp-action="ExportCSV" asp-route-type="dons" class="export-btn btn btn-outline-success">
+                            <i class="bi bi-file-earmark-spreadsheet"></i>
+                            Dons CSV
+                        </a>
+                        <a asp-action="ExportCSV" asp-route-type="projets" class="export-btn btn btn-outline-success">
+                            <i class="bi bi-file-earmark-spreadsheet"></i>
+                            Projets CSV
+                        </a>
+                        <a asp-action="ExportCSV" asp-route-type="beneficiaires" class="export-btn btn btn-outline-success">
+                            <i class="bi bi-file-earmark-spreadsheet"></i>
+                            Bénéficiaires CSV
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="mb-3">Export Excel</h6>
+                    <p class="text-muted small mb-3">Fichiers .xlsx avec formatage</p>
+                    <div class="d-flex flex-column gap-2">
+                        <a asp-action="ExportExcel" asp-route-type="donateurs" class="export-btn btn btn-outline-primary">
+                            <i class="bi bi-file-earmark-excel"></i>
+                            Donateurs Excel
+                        </a>
+                        <a asp-action="ExportExcel" asp-route-type="dons" class="export-btn btn btn-outline-primary">
+                            <i class="bi bi-file-earmark-excel"></i>
+                            Dons Excel
+                        </a>
+                        <a asp-action="ExportExcel" asp-route-type="projets" class="export-btn btn btn-outline-primary">
+                            <i class="bi bi-file-earmark-excel"></i>
+                            Projets Excel
+                        </a>
+                        <a asp-action="ExportExcel" asp-route-type="beneficiaires" class="export-btn btn btn-outline-primary">
+                            <i class="bi bi-file-earmark-excel"></i>
+                            Bénéficiaires Excel
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="mb-3">Export PDF</h6>
+                    <p class="text-muted small mb-3">Rapports formatés pour impression</p>
+                    <div class="d-flex flex-column gap-2">
+                        <a asp-action="ExportPDF" asp-route-type="donateurs" class="export-btn btn btn-outline-danger">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Donateurs PDF
+                        </a>
+                        <a asp-action="ExportPDF" asp-route-type="dons" class="export-btn btn btn-outline-danger">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Dons PDF
+                        </a>
+                        <a asp-action="ExportPDF" asp-route-type="projets" class="export-btn btn btn-outline-danger">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Projets PDF
+                        </a>
+                        <a asp-action="ExportPDF" asp-route-type="beneficiaires" class="export-btn btn btn-outline-danger">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Bénéficiaires PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

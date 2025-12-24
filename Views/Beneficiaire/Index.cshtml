@@ -1,0 +1,62 @@
+@model IEnumerable<GDONS.Models.Beneficiaire>
+
+@{
+    ViewData["Title"] = "Bénéficiaires";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Bénéficiaires</h1>
+
+    @if (User.IsInRole("Administrateur"))
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Adresse</th>
+                                <th>Ville</th>
+                                <th>Téléphone</th>
+                                <th>Email</th>
+                                <th>Distributions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Nom</td>
+                                    <td>@item.Adresse</td>
+                                    <td>@item.Ville</td>
+                                    <td>@item.Telephone</td>
+                                    <td>@item.Email</td>
+                                    <td><span class="badge bg-info">@item.Distributions.Count</span></td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-body">
+                <p class="text-muted">Vue bénéficiaire - Mes distributions</p>
+            </div>
+        </div>
+    }
+</div>
+

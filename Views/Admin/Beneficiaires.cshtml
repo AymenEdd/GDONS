@@ -1,0 +1,56 @@
+@model IEnumerable<GDONS.Models.Beneficiaire>
+
+@{
+    ViewData["Title"] = "Gestion des Bénéficiaires";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Gestion des Bénéficiaires</h1>
+        <a asp-controller="Beneficiaire" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i>Nouveau Bénéficiaire
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Adresse</th>
+                            <th>Ville</th>
+                            <th>Téléphone</th>
+                            <th>Email</th>
+                            <th>Distributions</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Nom</td>
+                                <td>@item.Adresse</td>
+                                <td>@item.Ville</td>
+                                <td>@item.Telephone</td>
+                                <td>@item.Email</td>
+                                <td><span class="badge bg-info">@item.Distributions.Count</span></td>
+                                <td>
+                                    <a asp-controller="Beneficiaire" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-controller="Beneficiaire" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
